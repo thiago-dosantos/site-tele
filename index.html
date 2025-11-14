@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TELE BRASIL COBRANÇA - Soluções para o Mercado Gráfico</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+
+      body {
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      nav {
+        background-color: #fff;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-size: 22px;
+        font-weight: 700;
+        color: #111;
+        letter-spacing: -0.5px;
+        text-transform: uppercase;
+      }
+
+      .logo span {
+        color: #2563eb;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo-icon-container {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-icon-container i {
+        color: white;
+        font-size: 16px;
+      }
+
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+      }
+
+      .logo-line1 {
+        font-size: 22px;
+        font-weight: 700;
+        color: #111;
+        letter-spacing: -0.5px;
+        text-transform: uppercase;
+        margin: 0;
+      }
+
+      .logo-line1 span {
+        color: #2563eb;
+      }
+
+      .logo-line2 {
+        font-size: 14px;
+        color: #6b7280;
+        font-weight: 500;
+        margin: 0;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin-left: 30px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #444;
+        font-weight: 500;
+        font-size: 15px;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #2563eb;
+      }
+
+      .hero {
+        position: relative;
+        color: white;
+        padding: 180px 0 120px;
+        text-align: left;
+        overflow: hidden;
+      }
+
+      .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+        background-size: cover;
+        background-position: center;
+        z-index: -1;
+      }
+
+      .hero-background::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-content {
+        max-width: 700px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 24px;
+        letter-spacing: -1px;
+      }
+
+      .hero h2 {
+        font-size: 20px;
+        font-weight: 400;
+        color: withe;
+        margin-bottom: 40px;
+        line-height: 1.6;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 16px;
+        margin-top: 30px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 14px 32px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background-color: #2563eb;
+        color: white;
+        border: 1px solid #2563eb;
+      }
+
+      .btn-primary:hover {
+        background-color: #1d4ed8;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+      }
+
+      .btn-secondary {
+        background-color: transparent;
+        color: white;
+        border: 1px solid #d1d5db;
+      }
+
+      .btn-secondary:hover {
+        border: 1px solid #2563eb;
+        color: #2563eb;
+        transform: translateY(-2px);
+      }
+
+      .about {
+        padding: 100px 0;
+        background-color: white;
+      }
+
+      .about-content {
+        display: flex;
+        align-items: center;
+        gap: 80px;
+      }
+
+      .about-image {
+        flex: 1;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .about-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+        min-height: 400px;
+      }
+
+      .about-text {
+        flex: 1;
+      }
+
+      .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        color: #111;
+        letter-spacing: -0.5px;
+        text-align: center;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 10%;
+        height: 3px;
+        background-color: #2563eb;
+      }
+
+      .about-text p {
+        color: #555;
+        margin-bottom: 20px;
+        line-height: 1.7;
+      }
+
+      .company-name {
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .cards {
+        padding: 80px 0;
+        background-color: #f8fafc;
+      }
+
+      .cards-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .card {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 40px 30px;
+        text-align: center;
+        border: 1px solid #e5e7eb;
+        transition: transform 0.3s, box-shadow 0.3s;
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.1;
+        z-index: 0;
+      }
+
+      .card-mission::before {
+        background-color: #3b82f6;
+      }
+
+      .card-vision::before {
+        background-color: #10b981;
+      }
+
+      .card-values::before {
+        background-color: #8b5cf6;
+      }
+
+      .card-icon {
+        font-size: 30px;
+        color: white;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .card-icon-mission {
+        background-color: #3b82f6;
+      }
+
+      .card-icon-vision {
+        background-color: #10b981;
+      }
+
+      .card-icon-values {
+        background-color: #8b5cf6;
+      }
+
+      .card h3 {
+        font-size: 20px;
+        margin-bottom: 20px;
+        color: #111;
+        font-weight: 600;
+        position: relative;
+        z-index: 1;
+      }
+
+      .card p {
+        color: #555;
+        font-size: 15px;
+        line-height: 1.7;
+        position: relative;
+        z-index: 1;
+        text-align: left;
+        margin-bottom: 15px;
+        padding-left: 25px;
+        position: relative;
+      }
+
+      .mission-item::before {
+        content: "\f00c";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        color: #3b82f6;
+        position: absolute;
+        left: 0;
+        top: 3px;
+      }
+
+      .values-item::before {
+        content: "\f005";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        color: #8b5cf6;
+        position: absolute;
+        left: 0;
+        top: 3px;
+      }
+
+      .diferenciais {
+        padding: 100px 0;
+        background-color: white;
+      }
+
+      .diferenciais-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .diferencial {
+        text-align: center;
+        flex: 1;
+      }
+
+      .diferencial-icon-container {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        background-color: rgba(59, 130, 246, 0.1);
+      }
+
+      .diferencial-icon-container:nth-child(1) {
+        background-color: rgba(239, 68, 68, 0.1);
+      }
+
+      .diferencial-icon-container:nth-child(2) {
+        background-color: rgba(16, 185, 129, 0.1);
+      }
+
+      .diferencial-icon-container:nth-child(3) {
+        background-color: rgba(139, 92, 246, 0.1);
+      }
+
+      .diferencial-icon {
+        font-size: 30px;
+        color: white;
+        background-color: #3b82f6;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .diferencial-icon:nth-child(1) {
+        background-color: #ef4444;
+      }
+
+      .diferencial-icon:nth-child(2) {
+        background-color: #10b981;
+      }
+
+      .diferencial-icon:nth-child(3) {
+        background-color: #8b5cf6;
+      }
+
+      .diferencial h3 {
+        font-size: 18px;
+        margin-bottom: 15px;
+        color: #111;
+        font-weight: 600;
+      }
+
+      .diferencial p {
+        color: #555;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .cta {
+        background-color: #2563eb;
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+      }
+
+      .cta h2 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        letter-spacing: -0.5px;
+      }
+
+      .cta p {
+        font-size: 18px;
+        max-width: 700px;
+        margin: 0 auto 40px;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+      }
+
+      footer {
+        background-color: #111;
+        color: #fff;
+        padding: 80px 0 30px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 50px;
+      }
+
+      .footer-column {
+        min-width: 0;
+      }
+
+      .logo-column {
+        grid-column: span 2;
+        max-width: 300px;
+      }
+
+      .footer-logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .footer-logo-icon-container {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .footer-logo-icon-container i {
+        color: white;
+        font-size: 16px;
+      }
+
+      .footer-logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+      }
+
+      .footer-logo-line1 {
+        font-size: 22px;
+        font-weight: 700;
+        color: white;
+        letter-spacing: -0.5px;
+        text-transform: uppercase;
+      }
+
+      .footer-logo-line1 span {
+        color: #93c5fd;
+      }
+
+      .footer-logo-line2 {
+        font-size: 14px;
+        color: #9ca3af;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .footer-column p {
+        color: #9ca3af;
+        font-size: 15px;
+        line-height: 1.7;
+        margin-top: 10px;
+      }
+
+      .footer-column h3 {
+        font-size: 17px;
+        margin-bottom: 20px;
+        color: white;
+        font-weight: 600;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+
+      .footer-links a {
+        color: #9ca3af;
+        text-decoration: none;
+        font-size: 15px;
+        transition: color 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: #2563eb;
+      }
+
+      .contact-info {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #9ca3af;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .contact-info i {
+        color: #2563eb;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 14px;
+        color: #6b7280;
+      }
+
+      @media (max-width: 768px) {
+        .footer-content {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        .logo-column {
+          grid-column: span 1;
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .about-content {
+          flex-direction: column;
+        }
+
+        .cards-container,
+        .diferenciais-container {
+          flex-direction: column;
+        }
+
+        .hero h1 {
+          font-size: 40px;
+        }
+
+        .hero h2 {
+          font-size: 18px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          padding: 150px 0 80px;
+        }
+
+        .hero-buttons,
+        .cta-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .section-title {
+          font-size: 28px;
+        }
+
+        .hero h1 {
+          font-size: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="container navbar">
+        <div class="logo">
+          <div class="logo-container">
+            <div class="logo-icon-container">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="logo-text">
+              <p class="logo-line1">TELE<span>BRASIL</span></p>
+              <p class="logo-line2">COBRANÇA LTDA</p>
+            </div>
+          </div>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#sobre">Sobre Nós</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+      <div class="hero-background"></div>
+      <div class="container">
+        <div class="hero-content">
+          <h1>Soluções em Cobrança para o Mercado Gráfico</h1>
+          <h2>
+            Especializados em recebimentos no setor de álbuns fotográficos de
+            formatura, garantimos a sustentabilidade financeira do seu negócio
+            com ética e profissionalismo.
+          </h2>
+          <div class="hero-buttons">
+            <a href="#servicos" class="btn btn-primary">Conhecer Serviços</a>
+            <a href="#contato" class="btn btn-secondary">Falar Conosco</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="container">
+        <h2 class="section-title">Quem Somos</h2>
+        <div class="about-content">
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Equipe TELE BRASIL COBRANÇA"
+            />
+          </div>
+          <div class="about-text">
+            <p>
+              <span class="company-name">TELE BRASIL COBRANÇA LTDA</span> é uma
+              empresa especializada em cobrança no setor de álbuns fotográficos
+              de formatura, atuando de forma estratégica para garantir a
+              sustentabilidade financeira de gráficas e empresas do ramo. Nosso
+              trabalho é pautado na ética, no profissionalismo e no compromisso
+              com resultados, oferecendo soluções flexíveis e eficientes que
+              respeitam tanto os nossos clientes quanto seus consumidores
+              finais.
+            </p>
+            <p>
+              Com base na sólida experiência no mercado gráfico, especialmente
+              voltado para formaturas, nossa atuação vai além da cobrança
+              tradicional: somos parceiros na manutenção da saúde financeira do
+              seu negócio. Prezamos pela inovação, agilidade e excelência no
+              atendimento, entendendo que cada cliente possui demandas
+              específicas e que a confiança é um pilar essencial para relações
+              duradouras.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="container">
+        <div class="cards-container">
+          <div class="card card-mission">
+            <div class="card-icon-container card-icon-container-mission">
+              <div class="card-icon card-icon-mission">
+                <i class="fas fa-bullseye"></i>
+              </div>
+            </div>
+            <h3>Nossa Missão</h3>
+            <p class="mission-item">
+              Oferecer serviços de cobrança alinhados à qualidade e inovação do
+              setor gráfico, especialmente no mercado de álbuns de formatura.
+            </p>
+            <p class="mission-item">
+              Garantir a flexibilidade nas negociações, um atendimento
+              humanizado e a agilidade que o segmento exige.
+            </p>
+            <p class="mission-item">
+              Atuar com responsabilidade social e ambiental, contribuindo para
+              um setor mais sustentável.
+            </p>
+          </div>
+          <div class="card card-vision">
+            <div class="card-icon-container card-icon-container-vision">
+              <div class="card-icon card-icon-vision">
+                <i class="fas fa-eye"></i>
+              </div>
+            </div>
+            <h3>Nossa Visão</h3>
+            <p>
+              Ser reconhecida como uma empresa sólida e confiável no segmento de
+              cobrança para o mercado fotográfico de formaturas, destacando-se
+              pela credibilidade, profissionalismo e respeito às relações
+              comerciais.
+            </p>
+          </div>
+          <div class="card card-values">
+            <div class="card-icon-container card-icon-container-values">
+              <div class="card-icon card-icon-values">
+                <i class="fas fa-heart"></i>
+              </div>
+            </div>
+            <h3>Nossos Valores</h3>
+            <p class="values-item">
+              <strong>Humildade:</strong> Reconhecemos que sempre há espaço para
+              aprender e evoluir.
+            </p>
+            <p class="values-item">
+              <strong>Ética:</strong> Agimos com integridade em todas as nossas
+              relações.
+            </p>
+            <p class="values-item">
+              <strong>Comprometimento:</strong> Nos dedicamos integralmente aos
+              resultados dos nossos clientes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="diferenciais" id="servicos">
+      <div class="container">
+        <h2 class="section-title">Nossos Diferenciais</h2>
+        <p style="text-align: center; margin-bottom: 40px; color: #555">
+          Por que escolher a TELE BRASIL COBRANÇA para seu negócio
+        </p>
+        <div class="diferenciais-container">
+          <div class="diferencial">
+            <div class="diferencial-icon-container">
+              <div class="diferencial-icon" style="background-color: #ef4444">
+                <i class="fas fa-balance-scale"></i>
+              </div>
+            </div>
+            <h3>Justiça</h3>
+            <p>
+              Atuamos com equilíbrio, respeitando todas as partes envolvidas no
+              processo de cobrança.
+            </p>
+          </div>
+          <div class="diferencial">
+            <div class="diferencial-icon-container">
+              <div class="diferencial-icon" style="background-color: #10b981">
+                <i class="fas fa-random"></i>
+              </div>
+            </div>
+            <h3>Flexibilidade</h3>
+            <p>Adaptamos nossas soluções à realidade de cada cliente.</p>
+          </div>
+          <div class="diferencial">
+            <div class="diferencial-icon-container">
+              <div class="diferencial-icon" style="background-color: #8b5cf6">
+                <i class="fas fa-handshake"></i>
+              </div>
+            </div>
+            <h3>Confiança</h3>
+            <p>
+              Construímos parcerias duradouras baseadas na transparência e no
+              comprometimento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contato">
+      <div class="container">
+        <h2>Pronto para garantir a saúde financeira do seu negócio?</h2>
+        <p>
+          Entre em contato conosco e descubra como podemos ajudar sua empresa a
+          recuperar receitas e manter relacionamentos saudáveis com seus
+          clientes.
+        </p>
+        <div class="cta-buttons">
+          <a
+            href="#contato"
+            class="btn btn-primary"
+            style="border: 1px solid white !important"
+            >Fale Conosco</a
+          >
+          <a
+            href="#contato"
+            class="btn btn-secondary"
+            style="color: #2563eb; background-color: white"
+            >Solicitar Orçamento</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column logo-column">
+            <div class="footer-logo-container">
+              <div class="footer-logo-icon-container">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div class="footer-logo-text">
+                <span class="footer-logo-line1">TELE<span>BRASIL</span></span>
+                <span class="footer-logo-line2">COBRANÇA LTDA</span>
+              </div>
+            </div>
+            <p>
+              Especialistas em cobrança para o mercado gráfico de formaturas
+            </p>
+          </div>
+          <div class="footer-column">
+            <h3>Serviços</h3>
+            <ul class="footer-links">
+              <li><a href="#">Cobrança especializada</a></li>
+              <li><a href="#">Negociação flexível</a></li>
+              <li><a href="#">Consultoria financeira</a></li>
+              <li><a href="#">Recuperação de crédito</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Empresa</h3>
+            <ul class="footer-links">
+              <li><a href="#">Sobre nós</a></li>
+              <li><a href="#">Nossa missão</a></li>
+              <li><a href="#">Valores</a></li>
+              <li><a href="#">Contato</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contato</h3>
+            <div class="contact-info">
+              <i class="fas fa-phone"></i>
+              <span>(44) 3111-1111</span>
+            </div>
+            <div class="contact-info">
+              <i class="fas fa-building"></i>
+              <span>CNPJ: 53.418.946/0001-39</span>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; 2025 TELE BRASIL COBRANÇA LTDA. Todos os direitos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+
+      window.addEventListener("scroll", function () {
+        const nav = document.querySelector("nav");
+        if (window.scrollY > 10) {
+          nav.style.background = "rgba(255,255,255,0.98)";
+          nav.style.backdropFilter = "blur(5px)";
+        } else {
+          nav.style.background = "#fff";
+          nav.style.backdropFilter = "none";
+        }
+      });
+    </script>
+  </body>
+</html>
